@@ -189,8 +189,8 @@ export function WelcomeRouteScreen() {
     >
       {focused ? <StatusBar barStyle={colors.statusBar} /> : null}
       {/* The brand sits where Home's header has it, so leaving reads as one surface. */}
-      <View className="h-[56px] flex-row items-center pl-5">
-        <CompactBrandTitle accessibilityLabel="T3 Code" size={1.4} />
+      <View className="h-[64px] flex-row items-center pl-5">
+        <CompactBrandTitle accessibilityLabel="T3 Code" size={36 / 21} bold />
       </View>
       <ScreenScrollView
         contentInsetAdjustmentBehavior="never"
