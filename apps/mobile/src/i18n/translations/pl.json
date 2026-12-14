@@ -2343,7 +2343,6 @@
   "c7cdc09400dfe9c4": ["Witamy w ", ["product"]],
   "c6dc5a0c83a29571": "Zaloguj się raz, aby połączyć się ze wszystkimi swoimi komputerami.",
   "7359ca37864018a9": "Zamiast tego połącz lokalnie",
-  "099277a4acd415fa": "Sparuj za pomocą kodu QR lub adresu",
   "51152091b17b1cf2": "Połącz się automatycznie ze wszystkimi swoimi komputerami.",
   "f98291ef4a631feb": [
     "Na komputerze otwórz Udostępnianie i dostęp lub uruchom ",
@@ -15196,5 +15195,11 @@
   "a244ed9424fae977": "Przywróć domyślne akcje przesunięcia",
   "2e7e31ce49484ffa": ["Otwiera wątek. Przesuń w lewo, aby zobaczyć akcje ", ["actions"], "."],
   "21b356f469c39669": "Nieczytane",
-  "32f0cde520fa2f89": "Otwórz automatyzację"
+  "32f0cde520fa2f89": "Otwórz automatyzację",
+  "0bf62ec4a057e34d": "Nie udało się zalogować",
+  "15d45dd7233c7259": ["Zaloguj się przez ", ["provider"]],
+  "15e49da9f2572c30": "Zaloguj się poniżej, aby w pełni korzystać z aplikacji",
+  "ac1c9d60f51adb0b": "Zaloguj się przez e-mail",
+  "47707c446d5d4f6b": "Pomiń na razie",
+  "32597d36fc24d5f2": "Spróbuj ponownie lub pomiń na razie."
 }

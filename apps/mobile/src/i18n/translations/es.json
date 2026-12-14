@@ -2232,7 +2232,6 @@
   "c7cdc09400dfe9c4": ["Te damos la bienvenida a ", ["product"]],
   "c6dc5a0c83a29571": "Inicia sesión una vez para conectarte a todos tus ordenadores.",
   "7359ca37864018a9": "Conectar en local",
-  "099277a4acd415fa": "Vincula con un código QR o una dirección",
   "51152091b17b1cf2": "Conéctate a todos tus ordenadores automáticamente.",
   "f98291ef4a631feb": ["En el ordenador, abre Compartir y acceso o ejecuta ", ["command"], "."],
   "be83fe1c42b81898": "O introduce la dirección y el código",
@@ -13567,7 +13566,14 @@
   "9f93cd2411723c4a": "Mantén pulsado un hilo. Elige «Más» → «Añadir al grupo» o, si ya está agrupado, «Más» → «Grupo». Las bifurcaciones y los hilos iniciados por el agente se añaden automáticamente. Los subagentes quedan aparte.",
   "3842b7c563d94e76": "Mantén pulsado un hilo. En «Más» y luego «Organizar» si aparece, elige «Añadir al grupo» o «Mover al grupo». Las bifurcaciones y los hilos iniciados por el agente se añaden automáticamente. Los subagentes quedan aparte.",
   "47cd1f3aafc890ef": [
-    ["count", "plural", { "one": [["shown"], " hilo"], "other": [["shown"], " hilos"] }]
+    [
+      "count",
+      "plural",
+      {
+        "one": [["shown"], " hilo"],
+        "other": [["shown"], " hilos"]
+      }
+    ]
   ],
   "079c938b15263152": [
     [
@@ -14101,5 +14107,11 @@
   "a244ed9424fae977": "Restablecer acciones al deslizar",
   "2e7e31ce49484ffa": ["Abre el hilo. Desliza a la izquierda para ver ", ["actions"], "."],
   "21b356f469c39669": "No leído",
-  "32f0cde520fa2f89": "Abrir automatización"
+  "32f0cde520fa2f89": "Abrir automatización",
+  "0bf62ec4a057e34d": "No se pudo iniciar sesión",
+  "15d45dd7233c7259": ["Iniciar sesión con ", ["provider"]],
+  "15e49da9f2572c30": "Inicia sesión abajo para disfrutar de la mejor experiencia",
+  "ac1c9d60f51adb0b": "Iniciar sesión con correo electrónico",
+  "47707c446d5d4f6b": "Omitir por ahora",
+  "32597d36fc24d5f2": "Inténtalo de nuevo u omítelo por ahora."
 }

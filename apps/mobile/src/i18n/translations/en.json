@@ -2214,7 +2214,6 @@
   "c7cdc09400dfe9c4": ["Welcome to ", ["product"]],
   "c6dc5a0c83a29571": "Sign in once to connect to all your computers.",
   "7359ca37864018a9": "Connect locally instead",
-  "099277a4acd415fa": "Pair with a QR code or address",
   "51152091b17b1cf2": "Connect to all your computers automatically.",
   "f98291ef4a631feb": ["On desktop, open Sharing & access or run ", ["command"], "."],
   "be83fe1c42b81898": "Or enter the address and code",
@@ -13354,7 +13353,14 @@
   "9f93cd2411723c4a": "Long-press a thread. Choose More → Add to group, or More → Group if already grouped. Forks and agent-started threads join automatically. Subagents stay separate.",
   "3842b7c563d94e76": "Long-press a thread. Under More (then Organize if shown), choose Add to group or Move to group. Forks and agent-started threads join automatically. Subagents stay separate.",
   "47cd1f3aafc890ef": [
-    ["count", "plural", { "one": [["shown"], " thread"], "other": [["shown"], " threads"] }]
+    [
+      "count",
+      "plural",
+      {
+        "one": [["shown"], " thread"],
+        "other": [["shown"], " threads"]
+      }
+    ]
   ],
   "079c938b15263152": [
     [
@@ -13876,5 +13882,11 @@
   "a244ed9424fae977": "Reset swipe actions",
   "2e7e31ce49484ffa": ["Opens the thread. Swipe left for ", ["actions"], "."],
   "21b356f469c39669": "Unread",
-  "32f0cde520fa2f89": "Open automation"
+  "32f0cde520fa2f89": "Open automation",
+  "0bf62ec4a057e34d": "Could not sign in",
+  "15d45dd7233c7259": ["Sign in with ", ["provider"]],
+  "15e49da9f2572c30": "Sign in below for the best experience",
+  "ac1c9d60f51adb0b": "Sign in with email",
+  "47707c446d5d4f6b": "Skip for now",
+  "32597d36fc24d5f2": "Try again, or skip for now."
 }

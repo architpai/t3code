@@ -2245,7 +2245,6 @@
   "c7cdc09400dfe9c4": ["Bienvenue sur ", ["product"]],
   "c6dc5a0c83a29571": "Une seule connexion suffit pour accéder à tous vos ordinateurs.",
   "7359ca37864018a9": "Se connecter en local",
-  "099277a4acd415fa": "Associez un appareil avec un code QR ou une adresse",
   "51152091b17b1cf2": "Connectez-vous automatiquement à tous vos ordinateurs.",
   "f98291ef4a631feb": ["Sur l’ordinateur, ouvrez Partage et accès ou exécutez ", ["command"], "."],
   "be83fe1c42b81898": "Ou saisissez l’adresse et le code",
@@ -13620,7 +13619,14 @@
   "9f93cd2411723c4a": "Appuyez longuement sur un fil. Choisissez « Plus » → « Ajouter au groupe » ou, s’il est déjà groupé, « Plus » → « Groupe ». Les forks et les fils lancés par l’agent rejoignent automatiquement le groupe. Les sous-agents restent à part.",
   "3842b7c563d94e76": "Appuyez longuement sur un fil. Dans « Plus » puis « Organiser » si présent, choisissez « Ajouter au groupe » ou « Déplacer vers le groupe ». Les forks et les fils lancés par l’agent rejoignent automatiquement le groupe. Les sous-agents restent à part.",
   "47cd1f3aafc890ef": [
-    ["count", "plural", { "one": [["shown"], " fil"], "other": [["shown"], " fils"] }]
+    [
+      "count",
+      "plural",
+      {
+        "one": [["shown"], " fil"],
+        "other": [["shown"], " fils"]
+      }
+    ]
   ],
   "079c938b15263152": [
     [
@@ -14154,5 +14160,11 @@
     "."
   ],
   "21b356f469c39669": "Non lu",
-  "32f0cde520fa2f89": "Ouvrir l’automatisation"
+  "32f0cde520fa2f89": "Ouvrir l’automatisation",
+  "0bf62ec4a057e34d": "Connexion impossible",
+  "15d45dd7233c7259": ["Se connecter avec ", ["provider"]],
+  "15e49da9f2572c30": "Connectez-vous ci-dessous pour profiter de la meilleure expérience",
+  "ac1c9d60f51adb0b": "Se connecter avec une adresse e-mail",
+  "47707c446d5d4f6b": "Ignorer pour l’instant",
+  "32597d36fc24d5f2": "Réessayez ou ignorez pour l’instant."
 }

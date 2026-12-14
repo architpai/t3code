@@ -2236,7 +2236,6 @@
   "c7cdc09400dfe9c4": ["Boas-vindas ao ", ["product"]],
   "c6dc5a0c83a29571": "Entre uma vez para se conectar a todos os seus computadores.",
   "7359ca37864018a9": "Conectar localmente",
-  "099277a4acd415fa": "Emparelhe com um código QR ou endereço",
   "51152091b17b1cf2": "Conecte-se automaticamente a todos os seus computadores.",
   "f98291ef4a631feb": [
     "No computador, abra Compartilhamento e acesso ou execute ",
@@ -13559,7 +13558,14 @@
   "9f93cd2411723c4a": "Toque e segure uma thread. Escolha “Mais” → “Adicionar ao grupo” ou, se já estiver em um grupo, “Mais” → “Grupo”. Forks e threads iniciadas pelo agente entram automaticamente. Os subagentes ficam separados.",
   "3842b7c563d94e76": "Toque e segure uma thread. Em “Mais” e depois “Organizar”, se aparecer, escolha “Adicionar ao grupo” ou “Mover para o grupo”. Forks e threads iniciadas pelo agente entram automaticamente. Os subagentes ficam separados.",
   "47cd1f3aafc890ef": [
-    ["count", "plural", { "one": [["shown"], " thread"], "other": [["shown"], " threads"] }]
+    [
+      "count",
+      "plural",
+      {
+        "one": [["shown"], " thread"],
+        "other": [["shown"], " threads"]
+      }
+    ]
   ],
   "079c938b15263152": [
     [
@@ -14085,5 +14091,11 @@
     "."
   ],
   "21b356f469c39669": "Não lida",
-  "32f0cde520fa2f89": "Abrir automação"
+  "32f0cde520fa2f89": "Abrir automação",
+  "0bf62ec4a057e34d": "Não foi possível entrar",
+  "15d45dd7233c7259": ["Entrar com ", ["provider"]],
+  "15e49da9f2572c30": "Entre abaixo para ter a melhor experiência",
+  "ac1c9d60f51adb0b": "Entrar com e-mail",
+  "47707c446d5d4f6b": "Pular por enquanto",
+  "32597d36fc24d5f2": "Tente novamente ou pule por enquanto."
 }

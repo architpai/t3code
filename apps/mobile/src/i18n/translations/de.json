@@ -2200,7 +2200,6 @@
   "c7cdc09400dfe9c4": ["Willkommen bei ", ["product"]],
   "c6dc5a0c83a29571": "Melde dich einmal an, um dich mit allen deinen Computern zu verbinden.",
   "7359ca37864018a9": "Stattdessen lokal verbinden",
-  "099277a4acd415fa": "Mit QR-Code oder Adresse koppeln",
   "51152091b17b1cf2": "Automatisch mit allen deinen Computern verbinden.",
   "f98291ef4a631feb": ["Öffne am Computer „Freigabe & Zugriff“ oder führe ", ["command"], " aus."],
   "be83fe1c42b81898": "Oder gib Adresse und Code ein",
@@ -13616,7 +13615,14 @@
   "9f93cd2411723c4a": "Halte einen Thread gedrückt. Wähle „Mehr“ → „Zu Gruppe hinzufügen“ oder bei gruppierten Threads „Mehr“ → „Gruppe“. Forks und vom Agenten gestartete Threads kommen automatisch dazu. Subagenten bleiben getrennt.",
   "3842b7c563d94e76": "Halte einen Thread gedrückt. Wähle unter „Mehr“ (ggf. „Organisieren“) „Zu Gruppe hinzufügen“ oder „In Gruppe verschieben“. Forks und vom Agenten gestartete Threads kommen automatisch dazu. Subagenten bleiben getrennt.",
   "47cd1f3aafc890ef": [
-    ["count", "plural", { "one": [["shown"], " Thread"], "other": [["shown"], " Threads"] }]
+    [
+      "count",
+      "plural",
+      {
+        "one": [["shown"], " Thread"],
+        "other": [["shown"], " Threads"]
+      }
+    ]
   ],
   "079c938b15263152": [
     [
@@ -14146,5 +14152,11 @@
   "a244ed9424fae977": "Wischaktionen zurücksetzen",
   "2e7e31ce49484ffa": ["Öffnet den Thread. Nach links wischen für ", ["actions"], "."],
   "21b356f469c39669": "Ungelesen",
-  "32f0cde520fa2f89": "Automatisierung öffnen"
+  "32f0cde520fa2f89": "Automatisierung öffnen",
+  "0bf62ec4a057e34d": "Anmeldung fehlgeschlagen",
+  "15d45dd7233c7259": ["Mit ", ["provider"], " anmelden"],
+  "15e49da9f2572c30": "Melde dich unten an, um alles optimal zu nutzen",
+  "ac1c9d60f51adb0b": "Mit E-Mail anmelden",
+  "47707c446d5d4f6b": "Vorerst überspringen",
+  "32597d36fc24d5f2": "Versuche es erneut oder überspringe diesen Schritt vorerst."
 }
