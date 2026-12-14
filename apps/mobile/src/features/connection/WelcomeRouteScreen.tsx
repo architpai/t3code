@@ -3,14 +3,13 @@ import { useAtomValue } from "@effect/atom-react";
 import { useIsFocused, useNavigation } from "@react-navigation/native";
 import type { NativeStackNavigationProp } from "@react-navigation/native-stack";
 import * as Application from "expo-application";
-import { Image } from "expo-image";
-import { useGT } from "gt-react-native";
+import { T, useGT } from "gt-react-native";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Platform, Pressable, StatusBar, StyleSheet, View } from "react-native";
 import Animated, { FadeIn } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
-import { T3_CODE_BRAND_MARK_SOURCE } from "../../components/brandAssets";
+import { CompactBrandTitle } from "../../components/CompactBrandTitle";
 import { AppActivityIndicator } from "../../components/ui/AppActivityIndicator";
 import { SymbolView } from "../../components/ui/AppSymbol";
 import { AppText as Text } from "../../components/ui/AppText";
@@ -18,6 +17,7 @@ import * as Dialog from "../../components/ui/Dialog";
 import { ScreenScrollView } from "../../components/ui/ScreenScrollView";
 import { useControlTheme } from "../../components/ui/useControlTheme";
 import { environmentCatalog } from "../../connection/catalog";
+import { cn } from "../../lib/cn";
 import { resetRootStack } from "../../lib/root-stack-reset";
 import { rootNavigationRef, whenRootNavigationReady } from "../../lib/rootNavigation";
 import { AuthProviderIcon, type AuthOAuthProvider } from "../cloud/AuthProviderIcons";
@@ -25,26 +25,8 @@ import { openAccount } from "../layout/account-presentation";
 
 // Backgrounds match the native splash.
 const palettes = {
-  dark: {
-    background: "#000000",
-    foreground: "#ffffff",
-    muted: "#aaa9b2",
-    underline: "#626168",
-    buttonBg: "rgba(255, 255, 255, 0.06)",
-    buttonPressedBg: "rgba(255, 255, 255, 0.12)",
-    buttonBorder: "rgba(255, 255, 255, 0.15)",
-    statusBar: "light-content",
-  },
-  light: {
-    background: "#ffffff",
-    foreground: "#000000",
-    muted: "#6c6b74",
-    underline: "#b4b3ba",
-    buttonBg: "rgba(0, 0, 0, 0.035)",
-    buttonPressedBg: "rgba(0, 0, 0, 0.08)",
-    buttonBorder: "rgba(0, 0, 0, 0.12)",
-    statusBar: "dark-content",
-  },
+  dark: { background: "#000000", foreground: "#ffffff", statusBar: "light-content" },
+  light: { background: "#ffffff", foreground: "#000000", statusBar: "dark-content" },
 } as const;
 
 type WelcomeOAuthStrategy = "oauth_apple" | "oauth_github" | "oauth_google";
@@ -54,11 +36,11 @@ const OAUTH_PROVIDERS: ReadonlyArray<{
   readonly strategy: WelcomeOAuthStrategy;
   readonly label: string;
 }> = [
-  // oxlint-disable-next-line t3code/no-untranslated-copy -- provider brand name stays in English
-  { id: "apple", strategy: "oauth_apple", label: "Apple" },
   { id: "github", strategy: "oauth_github", label: "GitHub" },
   // oxlint-disable-next-line t3code/no-untranslated-copy -- provider brand name stays in English
   { id: "google", strategy: "oauth_google", label: "Google" },
+  // oxlint-disable-next-line t3code/no-untranslated-copy -- provider brand name stays in English
+  { id: "apple", strategy: "oauth_apple", label: "Apple" },
 ];
 
 function enabledOAuthProviders(clerk: object): ReadonlyArray<(typeof OAUTH_PROVIDERS)[number]> {
@@ -189,120 +171,137 @@ export function WelcomeRouteScreen() {
     navigation.goBack();
   };
 
+  const emailLastUsed = lastStrategy !== null && !lastStrategy.startsWith("oauth_");
+  const leadStrategy = emailLastUsed
+    ? null
+    : (providers.find((provider) => provider.strategy === lastStrategy) ?? providers[0])?.strategy;
+
   return (
-    <View className="flex-1" style={{ backgroundColor: colors.background }}>
+    <View
+      className="flex-1"
+      style={{
+        backgroundColor: colors.background,
+        paddingTop: insets.top,
+        paddingBottom: Math.max(insets.bottom, 12),
+        paddingLeft: insets.left,
+        paddingRight: insets.right,
+      }}
+    >
       {focused ? <StatusBar barStyle={colors.statusBar} /> : null}
+      {/* The brand sits where Home's header has it, so leaving reads as one surface. */}
+      <View className="h-[56px] flex-row items-center pl-5">
+        <CompactBrandTitle accessibilityLabel="T3 Code" size={1.4} />
+      </View>
       <ScreenScrollView
         contentInsetAdjustmentBehavior="never"
         showsVerticalScrollIndicator={false}
         alwaysBounceVertical={false}
         contentContainerStyle={{
           flexGrow: 1,
-          justifyContent: "center",
           alignItems: "center",
-          paddingTop: insets.top,
-          paddingBottom: Math.max(insets.bottom, 20) + 24,
-          paddingLeft: insets.left,
-          paddingRight: insets.right,
+          paddingHorizontal: 16,
+          paddingTop: 24,
+          paddingBottom: 4,
         }}
       >
-        <View className="w-full max-w-[432px] flex-grow px-6">
-          <View className="flex-[1.15]" />
-          <View className="items-center">
-            <Image
-              source={T3_CODE_BRAND_MARK_SOURCE}
-              accessibilityIgnoresInvertColors
-              style={{ width: 104, height: 104, borderRadius: 24, marginBottom: 24 }}
-            />
-            <Text
-              accessibilityRole="header"
-              className="text-center font-t3-semibold"
-              style={{
-                fontSize: 30,
-                lineHeight: 36,
-                letterSpacing: -0.9,
-                color: colors.foreground,
-              }}
-            >
-              {gt`Welcome to ${{ product: "T3 Code" }}`}
-            </Text>
-            <Text
-              className="mt-2 text-center"
-              style={{ fontSize: 15, lineHeight: 21, color: colors.muted }}
-            >
-              {gt`Sign in below for the best experience`}
-            </Text>
-          </View>
-          <View className="min-h-10 flex-[0.3]" />
-          <View className="w-full gap-2">
-            {providers.map((provider) => (
-              <SignInRow
-                key={provider.id}
-                label={gt`Sign in with ${{ provider: provider.label }}`}
-                colors={colors}
-                loading={busyProvider === provider.id}
-                badge={lastStrategy === provider.strategy ? lastUsed : undefined}
-                disabled={!isLoaded || busyProvider !== null}
-                onPress={() => void handleOAuth(provider)}
-                icon={
-                  <AuthProviderIcon provider={provider.id} size={18} color={colors.foreground} />
-                }
-              />
-            ))}
-            <SignInRow
-              label={gt`Sign in with email`}
-              colors={colors}
-              loading={false}
-              badge={
-                lastStrategy !== null && !lastStrategy.startsWith("oauth_") ? lastUsed : undefined
-              }
-              disabled={busyProvider !== null}
-              onPress={openFallbackAuth}
-              icon={
-                <SymbolView
-                  name="envelope"
-                  size={17}
-                  tintColor={colors.foreground}
-                  type="monochrome"
-                />
-              }
-            />
-          </View>
-          <Pressable
-            accessibilityRole="button"
-            accessibilityLabel={skip}
-            onPress={skipSignIn}
-            className="mt-2 min-h-[44px] items-center justify-center self-center px-3 active:opacity-70"
+        <View className="w-full max-w-[430px] grow justify-end gap-7">
+          <Text
+            accessibilityRole="header"
+            className="px-1 font-t3-bold text-[36px] leading-[40px] tracking-[-1px] text-foreground"
           >
-            <Text
-              className="underline"
-              style={{ fontSize: 15, color: colors.muted, textDecorationColor: colors.underline }}
-            >
-              {skip}
-            </Text>
-          </Pressable>
+            <T>
+              Sign in{" "}
+              <Text className="font-t3-bold text-foreground-muted">
+                with the account on your computer.
+              </Text>
+            </T>
+          </Text>
+          {/* Inset to the headline's text edge, which lines up with the brand. */}
+          <View className="gap-2.5 px-1">
+            {providers.length === 0 ? (
+              <SignInRow
+                prominent
+                label={gt`Sign in to ${{ product: "T3 Connect" }}`}
+                disabled={!isLoaded}
+                onPress={openFallbackAuth}
+              />
+            ) : (
+              <>
+                {providers.map((provider) => {
+                  const prominent = provider.strategy === leadStrategy;
+                  return (
+                    <SignInRow
+                      key={provider.id}
+                      label={gt`Continue with ${{ provider: provider.label }}`}
+                      prominent={prominent}
+                      badge={lastStrategy === provider.strategy ? lastUsed : undefined}
+                      loading={busyProvider === provider.id}
+                      disabled={!isLoaded || busyProvider !== null}
+                      onPress={() => void handleOAuth(provider)}
+                      icon={
+                        <AuthProviderIcon
+                          provider={provider.id}
+                          size={20}
+                          color={prominent ? colors.background : colors.foreground}
+                        />
+                      }
+                    />
+                  );
+                })}
+                <SignInRow
+                  label={gt`Continue with email`}
+                  prominent={emailLastUsed}
+                  badge={emailLastUsed ? lastUsed : undefined}
+                  disabled={busyProvider !== null}
+                  onPress={openFallbackAuth}
+                  icon={
+                    <SymbolView
+                      name="envelope"
+                      size={20}
+                      tintColor={emailLastUsed ? colors.background : colors.foreground}
+                      type="monochrome"
+                    />
+                  }
+                />
+              </>
+            )}
+          </View>
         </View>
       </ScreenScrollView>
+      <View className="w-full px-5">
+        <Pressable
+          accessibilityRole="button"
+          onPress={skipSignIn}
+          className="h-[52px] w-full max-w-[422px] self-center items-center justify-center rounded-full active:opacity-70"
+        >
+          <Text className="text-base font-t3-medium text-foreground-muted">{skip}</Text>
+        </Pressable>
+      </View>
     </View>
   );
 }
 
+/**
+ * A full-width row with its icon held at the leading edge and its label centered, so a stack
+ * of them lines up whatever the label lengths.
+ */
 function SignInRow({
   label,
   icon,
-  colors,
-  loading,
-  disabled,
-  onPress,
+  prominent = false,
   badge,
+  loading = false,
+  disabled = false,
+  onPress,
 }: {
   readonly label: string;
-  readonly icon: ReactNode;
-  readonly colors: (typeof palettes)[keyof typeof palettes];
-  readonly loading: boolean;
-  readonly disabled: boolean;
-  readonly onPress: () => void;
+  readonly icon?: ReactNode;
+  /** The one high-contrast button of the stack. */
+  readonly prominent?: boolean;
   readonly badge?: string | undefined;
+  readonly loading?: boolean;
+  readonly disabled?: boolean;
+  readonly onPress: () => void;
 }) {
   return (
     <Pressable
@@ -312,26 +311,34 @@ function SignInRow({
       accessibilityState={{ disabled, busy: loading }}
       disabled={disabled}
       onPress={onPress}
-      className="min-h-[50px] w-full flex-row items-center gap-3 rounded-[12px] border px-4 disabled:opacity-50"
-      style={({ pressed }) => ({
-        backgroundColor: pressed ? colors.buttonPressedBg : colors.buttonBg,
-        borderColor: colors.buttonBorder,
-      })}
+      className={cn(
+        "h-[52px] flex-row items-center justify-center rounded-full px-14 active:opacity-80",
+        prominent ? "bg-foreground" : "bg-grouped-card",
+        disabled && !loading && "opacity-50",
+      )}
     >
-      <View className="w-5 items-center">
-        {loading ? <AppActivityIndicator color={colors.foreground} size="small" /> : icon}
+      <View className="absolute left-5 h-6 w-6 items-center justify-center">
+        {loading ? (
+          <AppActivityIndicator
+            colorClassName={prominent ? "accent-screen" : "accent-icon-muted"}
+          />
+        ) : (
+          icon
+        )}
       </View>
       <Text
-        className="flex-1 text-left font-t3-medium"
         numberOfLines={1}
-        style={{ fontSize: 16, color: colors.foreground }}
+        adjustsFontSizeToFit
+        minimumFontScale={0.8}
+        className={cn("text-base font-t3-medium", prominent ? "text-screen" : "text-foreground")}
       >
         {label}
       </Text>
       {badge ? (
-        <Text className="font-t3-medium" style={{ fontSize: 13, color: colors.muted }}>
-          {badge}
-        </Text>
+        // On the top edge, clear of the label however long a translation makes it.
+        <View className="absolute -top-2 right-5 rounded-full bg-grouped-card px-2 py-0.5">
+          <Text className="text-3xs font-t3-medium text-foreground-muted">{badge}</Text>
+        </View>
       ) : null}
     </Pressable>
   );

@@ -14154,9 +14154,13 @@
   "21b356f469c39669": "Ungelesen",
   "32f0cde520fa2f89": "Automatisierung öffnen",
   "0bf62ec4a057e34d": "Anmeldung fehlgeschlagen",
-  "15d45dd7233c7259": ["Mit ", ["provider"], " anmelden"],
-  "15e49da9f2572c30": "Melde dich unten an, um alles optimal zu nutzen",
-  "ac1c9d60f51adb0b": "Mit E-Mail anmelden",
+  "daa1b999ef958e7c": [
+    "Melde dich an",
+    " ",
+    { "t": "Text", "i": 1, "c": "mit dem Konto von deinem Computer." }
+  ],
+  "857c613f1c7bb186": ["Weiter mit ", ["provider"]],
+  "5cc8a72654d365e9": "Weiter mit E-Mail",
   "500f1a4e69bb3c98": "Zuletzt verwendet",
   "47707c446d5d4f6b": "Vorerst überspringen",
   "32597d36fc24d5f2": "Versuche es erneut oder überspringe diesen Schritt vorerst."

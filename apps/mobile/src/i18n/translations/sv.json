@@ -13974,9 +13974,9 @@
   "21b356f469c39669": "Oläst",
   "32f0cde520fa2f89": "Öppna automatisering",
   "0bf62ec4a057e34d": "Kunde inte logga in",
-  "15d45dd7233c7259": ["Logga in med ", ["provider"]],
-  "15e49da9f2572c30": "Logga in nedan för bästa upplevelse",
-  "ac1c9d60f51adb0b": "Logga in med e-post",
+  "daa1b999ef958e7c": ["Logga in", " ", { "t": "Text", "i": 1, "c": "med kontot på din dator." }],
+  "857c613f1c7bb186": ["Fortsätt med ", ["provider"]],
+  "5cc8a72654d365e9": "Fortsätt med e-post",
   "500f1a4e69bb3c98": "Senast använd",
   "47707c446d5d4f6b": "Hoppa över nu",
   "32597d36fc24d5f2": "Försök igen eller hoppa över nu."
