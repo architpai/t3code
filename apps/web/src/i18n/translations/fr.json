@@ -23629,5 +23629,14 @@
   "abc868b17260ae00": "externe chrome firefox safari extension onglets agent défaut aperçu",
   "42e6f09b5f67cc91": "Connecter votre navigateur",
   "da476a48df99476a": "externe chrome chromium edge brave arc firefox zen safari extension installer appairer",
-  "46a7ecbf36b4e7db": "lien d'appairage navigateurs connectés révoquer"
+  "46a7ecbf36b4e7db": "lien d'appairage navigateurs connectés révoquer",
+  "a32028fe2e57ff95": "Ce navigateur est appairé",
+  "8b3826e5d5885068": "Les agents peuvent désormais ouvrir des onglets ici. Vous pouvez fermer cet onglet.",
+  "06500ef658d1b949": "Impossible d'appairer ce navigateur",
+  "f7ce5738131ce92c": "Appairage de ce navigateur avec T3 Code",
+  "e3069ead7cbc24bc": "L'extension T3 Code de ce navigateur termine l'appairage.",
+  "cf209c1852b16fe3": "Rien ne se passe ? Installez l'extension T3 Code dans ce navigateur, puis rouvrez le lien depuis Paramètres → Navigateur.",
+  "ee83d95b130dd382": "Impossible d'ouvrir le lien d'appairage",
+  "4bdaa847094eb112": "Appairer un navigateur",
+  "55ea513f5665ac78": "Ouvre un lien à usage unique dans votre navigateur par défaut. L'extension T3 Code de ce navigateur s'appaire d'elle-même."
 }

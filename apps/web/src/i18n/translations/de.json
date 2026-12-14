@@ -23592,5 +23592,14 @@
   "abc868b17260ae00": "extern chrome firefox safari erweiterung agenten tabs standard vorschau",
   "42e6f09b5f67cc91": "Deinen Browser verbinden",
   "da476a48df99476a": "extern chrome chromium edge brave arc firefox zen safari erweiterung installieren koppeln",
-  "46a7ecbf36b4e7db": "kopplungslink verbundene browser widerrufen"
+  "46a7ecbf36b4e7db": "kopplungslink verbundene browser widerrufen",
+  "a32028fe2e57ff95": "Dieser Browser ist gekoppelt",
+  "8b3826e5d5885068": "Agenten können jetzt hier Tabs öffnen. Du kannst diesen Tab schließen.",
+  "06500ef658d1b949": "Dieser Browser konnte nicht gekoppelt werden",
+  "f7ce5738131ce92c": "Dieser Browser wird mit T3 Code gekoppelt",
+  "e3069ead7cbc24bc": "Die T3 Code-Erweiterung in diesem Browser schließt die Kopplung ab.",
+  "cf209c1852b16fe3": "Passiert nichts? Installiere die T3 Code-Erweiterung in diesem Browser und öffne den Link dann erneut über Einstellungen → Browser.",
+  "ee83d95b130dd382": "Kopplungslink konnte nicht geöffnet werden",
+  "4bdaa847094eb112": "Browser koppeln",
+  "55ea513f5665ac78": "Öffnet einen einmaligen Link in deinem Standardbrowser. Die T3 Code-Erweiterung dort koppelt sich selbst."
 }
