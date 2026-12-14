@@ -127,6 +127,11 @@ export function WelcomeRouteScreen() {
   // Android registers no bundle-id scheme for the sign-in sheet to return to; Clerk's view covers it.
   const providers =
     Platform.OS !== "ios" ? [] : isLoaded ? enabledOAuthProviders(clerk) : OAUTH_PROVIDERS;
+  // Clerk keeps this on the client through a sign-out. Codes, passwords and passkeys all start
+  // from the email row.
+  // oxlint-disable-next-line t3code/no-rpc-permission-bypass -- Clerk's client, not an environment RPC client
+  const lastStrategy = isLoaded ? (clerk.client?.lastAuthenticationStrategy ?? null) : null;
+  const lastUsed = gt({ context: "badge on the sign-in method used last time" })`Last used`;
 
   // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- Welcome is on screen once iOS finishes presenting it; the sign-out cover can lift then.
   useEffect(
@@ -236,6 +241,7 @@ export function WelcomeRouteScreen() {
                 label={gt`Sign in with ${{ provider: provider.label }}`}
                 colors={colors}
                 loading={busyProvider === provider.id}
+                badge={lastStrategy === provider.strategy ? lastUsed : undefined}
                 disabled={!isLoaded || busyProvider !== null}
                 onPress={() => void handleOAuth(provider)}
                 icon={
@@ -247,6 +253,9 @@ export function WelcomeRouteScreen() {
               label={gt`Sign in with email`}
               colors={colors}
               loading={false}
+              badge={
+                lastStrategy !== null && !lastStrategy.startsWith("oauth_") ? lastUsed : undefined
+              }
               disabled={busyProvider !== null}
               onPress={openFallbackAuth}
               icon={
@@ -285,6 +294,7 @@ function SignInRow({
   loading,
   disabled,
   onPress,
+  badge,
 }: {
   readonly label: string;
   readonly icon: ReactNode;
@@ -292,11 +302,13 @@ function SignInRow({
   readonly loading: boolean;
   readonly disabled: boolean;
   readonly onPress: () => void;
+  readonly badge?: string | undefined;
 }) {
   return (
     <Pressable
       accessibilityRole="button"
       accessibilityLabel={label}
+      accessibilityHint={badge}
       accessibilityState={{ disabled, busy: loading }}
       disabled={disabled}
       onPress={onPress}
@@ -316,6 +328,11 @@ function SignInRow({
       >
         {label}
       </Text>
+      {badge ? (
+        <Text className="font-t3-medium" style={{ fontSize: 13, color: colors.muted }}>
+          {badge}
+        </Text>
+      ) : null}
     </Pressable>
   );
 }
